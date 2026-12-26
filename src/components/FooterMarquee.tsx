@@ -27,6 +27,7 @@ export function FooterMarquee({ isDark }: { isDark: boolean }) {
           <span>Daniel Godri Neto · Engenharia de Sistemas ·</span>
           <span>Daniel Godri Neto · Engenharia de Sistemas ·</span>
           <span>Daniel Godri Neto · Engenharia de Sistemas ·</span>
+          <span>Daniel Godri Neto · Engenharia de Sistemas ·</span>
         </div>
       </div>
 

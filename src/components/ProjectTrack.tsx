@@ -11,8 +11,9 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
     return (
       <div className="relative h-full w-full">
         <KoiCanvas variant="washi" fishCount={6} />
-        <span className="pointer-events-none absolute right-3 bottom-3 bg-[#F6F3EC]/90 px-2.5 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider text-[#141311]">
-          ao vivo · clique na água
+        <span className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-2 bg-[#F6F3EC]/90 px-2.5 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider text-[#141311]">
+          <span>ao vivo · clique na água</span>
+          <span className="text-[#C83E2B]">Testar ↗</span>
         </span>
       </div>
     );
@@ -252,7 +253,7 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
             type="button"
             onClick={() => scrollByCard(-1)}
             aria-label="Rolar projetos para a esquerda"
-            className="tactile-btn flex h-7 w-7 items-center justify-center border border-current/20 font-[family-name:var(--font-mono)] text-xs"
+            className="tactile-btn flex h-10 w-10 items-center justify-center border border-current/20 font-[family-name:var(--font-mono)] text-xs"
           >
             ←
           </button>
@@ -260,7 +261,7 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
             type="button"
             onClick={() => scrollByCard(1)}
             aria-label="Rolar projetos para a direita"
-            className="tactile-btn flex h-7 w-7 items-center justify-center border border-current/20 font-[family-name:var(--font-mono)] text-xs"
+            className="tactile-btn flex h-10 w-10 items-center justify-center border border-current/20 font-[family-name:var(--font-mono)] text-xs"
           >
             →
           </button>
