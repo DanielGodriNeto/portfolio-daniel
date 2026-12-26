@@ -85,8 +85,13 @@ export function WorkStage({
             <p className="mt-3 max-w-xl text-base opacity-80">{project.tagline}</p>
           </div>
 
-          <div className="shrink-0 font-[family-name:var(--font-mono)] text-xs opacity-75">
-            {project.metric}
+          <div className="shrink-0 text-left sm:text-right">
+            <div className="font-[family-name:var(--font-mono)] text-xs opacity-85">
+              {project.metric}
+            </div>
+            <div className="mt-1 font-[family-name:var(--font-mono)] text-[11px] opacity-55">
+              {project.builtWith} · {project.year}
+            </div>
           </div>
         </motion.div>
 
@@ -98,6 +103,9 @@ export function WorkStage({
           className="mt-10"
         >
           {renderPlaytest(project.slug)}
+          <p className="mt-3 font-[family-name:var(--font-mono)] text-[11px] opacity-55">
+            Limite honesto: {project.honestLimit}
+          </p>
         </motion.section>
 
         {/* Rodapé direto */}

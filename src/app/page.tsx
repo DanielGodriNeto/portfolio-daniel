@@ -5,6 +5,8 @@ import { motion } from "motion/react";
 import { IntroFlipbook } from "@/components/IntroFlipbook";
 import { FloatingDock } from "@/components/FloatingDock";
 import { ProjectTrack } from "@/components/ProjectTrack";
+import { BadgesStrip } from "@/components/BadgesStrip";
+import { FooterMarquee } from "@/components/FooterMarquee";
 
 export default function HomePage() {
   const [isDark, setIsDark] = useState(false);
@@ -35,9 +37,9 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Respiro generoso + Manifesto curto (estilo Michel Thomaz) */}
-      <main className="relative z-10 flex min-h-screen flex-col justify-between pt-28 sm:pt-36">
-        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-6 pb-14 text-center sm:pb-20">
+      {/* 1ª Dobra espaçosa + Faixa horizontal com wheel */}
+      <main className="relative z-10 flex flex-col pt-28 sm:pt-36">
+        <div className="mx-auto flex w-full max-w-3xl flex-col items-center justify-center px-6 pb-16 text-center sm:pb-24">
           <motion.p
             initial={{ opacity: 0, filter: "blur(9px)", transform: "translateY(10px)" }}
             animate={{ opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" }}
@@ -52,12 +54,13 @@ export default function HomePage() {
             transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.14em]"
           >
-            Daniel Godri Neto · Curitiba · Clique em qualquer card para testar ao vivo
+            Daniel Godri Neto · Curitiba · Role sobre os cards ou clique para testar
           </motion.p>
         </div>
 
-        {/* Faixa horizontal de projetos */}
         <ProjectTrack isDark={isDark} />
+        <BadgesStrip isDark={isDark} />
+        <FooterMarquee isDark={isDark} />
       </main>
     </div>
   );
