@@ -4,16 +4,23 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PROJECTS } from "@/data/projects";
 
-export function IntroFlipbook() {
+export function IntroFlipbook({ onComplete }: { onComplete?: () => void }) {
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
+    if (reduced) {
+      onComplete?.();
+      return;
+    }
     try {
-      if (sessionStorage.getItem("portfolio-intro-seen") === "1") return;
+      if (sessionStorage.getItem("portfolio-intro-seen") === "1") {
+        onComplete?.();
+        return;
+      }
     } catch {
+      onComplete?.();
       return;
     }
 
@@ -27,6 +34,7 @@ export function IntroFlipbook() {
         window.clearInterval(interval);
         window.setTimeout(() => {
           setVisible(false);
+          onComplete?.();
           try {
             sessionStorage.setItem("portfolio-intro-seen", "1");
           } catch {
@@ -40,6 +48,7 @@ export function IntroFlipbook() {
       if (e.key === "Escape") {
         window.clearInterval(interval);
         setVisible(false);
+        onComplete?.();
         try {
           sessionStorage.setItem("portfolio-intro-seen", "1");
         } catch {
@@ -54,10 +63,11 @@ export function IntroFlipbook() {
       window.clearInterval(interval);
       window.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [onComplete]);
 
   const dismiss = () => {
     setVisible(false);
+    onComplete?.();
     try {
       sessionStorage.setItem("portfolio-intro-seen", "1");
     } catch {

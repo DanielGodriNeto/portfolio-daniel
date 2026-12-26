@@ -63,16 +63,17 @@ export function WorkStage({
         </span>
       </header>
 
-      {/* Conteúdo espaçoso */}
+      {/* Conteúdo espaçoso com coreografia em camadas */}
       <main className="mx-auto max-w-5xl px-6 pt-8 pb-20 sm:pt-14">
-        <motion.div
-          initial={{ opacity: 0, transform: "translateY(10px)" }}
-          animate={{ opacity: 1, transform: "translateY(0px)" }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        <div
           className="flex flex-col justify-between gap-6 border-b pb-8 sm:flex-row sm:items-end"
           style={{ borderColor: theme.hairline }}
         >
-          <div>
+          <motion.div
+            initial={{ opacity: 0, filter: "blur(6px)", transform: "translateY(14px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          >
             <p
               className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.14em]"
               style={{ color: theme.accent }}
@@ -83,23 +84,28 @@ export function WorkStage({
               {project.title}
             </h1>
             <p className="mt-3 max-w-xl text-base opacity-80">{project.tagline}</p>
-          </div>
+          </motion.div>
 
-          <div className="shrink-0 text-left sm:text-right">
+          <motion.div
+            initial={{ opacity: 0, transform: "translateY(8px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="shrink-0 text-left sm:text-right"
+          >
             <div className="font-[family-name:var(--font-mono)] text-xs opacity-85">
               {project.metric}
             </div>
             <div className="mt-1 font-[family-name:var(--font-mono)] text-[11px] opacity-55">
               {project.builtWith} · {project.year}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Palco do Playtest */}
         <motion.section
-          initial={{ opacity: 0, transform: "translateY(12px)" }}
-          animate={{ opacity: 1, transform: "translateY(0px)" }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+          animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+          transition={{ duration: 0.6, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10"
         >
           {renderPlaytest(project.slug)}

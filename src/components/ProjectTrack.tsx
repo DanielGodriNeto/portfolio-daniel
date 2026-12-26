@@ -10,10 +10,10 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
   if (project.slug === "koi-ascii") {
     return (
       <div className="relative h-full w-full">
-        <KoiCanvas variant="washi" fishCount={6} />
-        <span className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-2 bg-[#F6F3EC]/90 px-2.5 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider text-[#141311]">
-          <span>ao vivo · clique na água</span>
-          <span className="text-[#C83E2B]">Testar ↗</span>
+        <KoiCanvas variant="washi" fishCount={7} />
+        <span className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-2 bg-[#141311] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider text-[#F6F3EC]">
+          <span>ao vivo</span>
+          <span className="text-[#D94534]">Testar ↗</span>
         </span>
       </div>
     );
@@ -27,116 +27,36 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
         color: project.theme.ink,
       }}
     >
-      <div className="flex items-center justify-between font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider opacity-70">
+      <div className="flex items-center justify-between font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider opacity-80">
         <span>{project.stack}</span>
         <span>{project.year}</span>
       </div>
 
-      {/* Visual técnico específico de cada projeto */}
+      {/* Peça visual de alto contraste */}
       <div className="my-auto py-4">
-        {project.slug === "godri-browser" && (
-          <div className="space-y-2.5 font-[family-name:var(--font-mono)] text-xs">
-            <div className="flex items-center justify-between border border-white/15 bg-[#0D0E11] px-3 py-2">
-              <span className="text-[#8B867E]">Servo Engine</span>
-              <span className="text-[#D94534]">17 ms TTFB</span>
-            </div>
-            <div className="flex items-center justify-between border border-white/10 bg-[#0D0E11]/60 px-3 py-2">
-              <span className="text-[#8B867E]">Chromium</span>
-              <span>31 ms load</span>
-            </div>
-            <div className="pt-1 text-[11px] text-[#8B867E]">
-              1.600+ testes · UI nativa Rust
-            </div>
-          </div>
-        )}
-
-        {project.slug === "jokenpo" && (
-          <div className="grid grid-cols-3 gap-1.5 font-[family-name:var(--font-mono)] text-[11px]">
-            {["Pedra", "Papel", "Tesoura", "Lagarto", "Spock", "5 Modos"].map((m, i) => (
-              <div
-                key={m}
-                className="border px-2 py-2.5 text-center"
-                style={{
-                  borderColor: i === 5 ? project.theme.accent : project.theme.hairline,
-                  color: i === 5 ? project.theme.accent : project.theme.ink,
-                }}
-              >
-                {m}
-              </div>
-            ))}
-          </div>
-        )}
-
-        {project.slug === "pulsehook" && (
-          <div className="space-y-3 font-[family-name:var(--font-mono)] text-xs">
-            <div>
-              <div className="mb-1 flex justify-between text-[11px] opacity-65">
-                <span>Seq Scan (50k)</span>
-                <span>47.63 ms</span>
-              </div>
-              <div className="h-2 w-full bg-black/10">
-                <div className="h-full w-full bg-black/30" />
-              </div>
-            </div>
-            <div>
-              <div className="mb-1 flex justify-between text-[11px]">
-                <span>Index Scan</span>
-                <span style={{ color: project.theme.accent }}>0.42 ms (113.4×)</span>
-              </div>
-              <div className="h-2 w-full bg-black/10">
-                <div
-                  className="h-full w-[4%]"
-                  style={{ backgroundColor: project.theme.accent }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
-
-        {project.slug === "diamond-agent" && (
-          <div className="space-y-2.5 font-[family-name:var(--font-mono)] text-xs">
-            <div className="flex items-baseline justify-between">
-              <span className="text-3xl font-medium" style={{ color: project.theme.accent }}>
-                71/100
-              </span>
-              <span className="text-[11px] opacity-70">runs com diamante</span>
-            </div>
-            <div className="grid grid-cols-7 gap-1">
-              {Array.from({ length: 14 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-3 border border-white/10"
-                  style={{
-                    backgroundColor: i < 10 ? "rgba(56,189,248,0.28)" : "transparent",
-                  }}
-                />
-              ))}
-            </div>
-            <div className="text-[11px] opacity-65">14 skills autônomas · IC 95% 62–80%</div>
-          </div>
-        )}
-
-        {project.slug === "sql-judge" && (
-          <div className="space-y-2 font-[family-name:var(--font-mono)] text-[11px]">
-            <div className="border border-white/10 bg-[#111214] p-2.5 text-[#ECEAE4]/85">
-              SELECT client, SUM(total) FROM orders GROUP BY 1;
-            </div>
-            <div className="flex items-center justify-between pt-1">
-              <span className="opacity-70">60k rows SQLite :memory:</span>
-              <span style={{ color: project.theme.accent }}>76.8× W1</span>
-            </div>
-          </div>
-        )}
+        <div
+          className="font-[family-name:var(--font-space)] text-4xl font-medium tracking-tight sm:text-5xl"
+          style={{ color: project.theme.accent }}
+        >
+          {project.slug === "godri-browser" && "17 ms"}
+          {project.slug === "jokenpo" && "5 modos"}
+          {project.slug === "pulsehook" && "113.4×"}
+          {project.slug === "diamond-agent" && "71 / 100"}
+          {project.slug === "sql-judge" && "76.8×"}
+        </div>
+        <div className="mt-2 font-[family-name:var(--font-mono)] text-xs opacity-80">
+          {project.metric}
+        </div>
       </div>
 
       <div className="space-y-2 border-t pt-3.5" style={{ borderColor: project.theme.hairline }}>
         <p className="text-sm font-medium leading-snug">{project.tagline}</p>
         <div className="flex items-center justify-between gap-2">
-          <p className="font-[family-name:var(--font-mono)] text-[11px] opacity-65">
+          <p className="font-[family-name:var(--font-mono)] text-[11px] opacity-75">
             {project.builtWith}
           </p>
           <span
-            className="shrink-0 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider"
+            className="shrink-0 font-[family-name:var(--font-mono)] text-[10px] font-medium uppercase tracking-wider"
             style={{ color: project.theme.accent }}
           >
             Testar ↗
@@ -147,10 +67,18 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
   );
 }
 
-export function ProjectTrack({ isDark }: { isDark: boolean }) {
+export function ProjectTrack({
+  isDark,
+  ready = true,
+}: {
+  isDark: boolean;
+  ready?: boolean;
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollApiRef = useRef<{ scrollBy: (dx: number) => void } | null>(null);
+  const draggedRef = useRef(false);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -160,6 +88,9 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
     let targetScroll = el.scrollLeft;
     let currentScroll = el.scrollLeft;
     let rafId = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startScroll = 0;
 
     const applyVisuals = (scrollLeft: number, diff: number) => {
       const max = Math.max(1, el.scrollWidth - el.clientWidth);
@@ -168,7 +99,8 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
         progressBarRef.current.style.transform = `scaleX(${0.15 + ratio * 0.85})`;
       }
       if (!reduced) {
-        const skewVal = Math.abs(diff) > 0.3 ? Math.max(-2.8, Math.min(2.8, diff * -0.025)) : 0;
+        const skewVal =
+          Math.abs(diff) > 0.3 ? Math.max(-2.8, Math.min(2.8, diff * -0.025)) : 0;
         for (const card of cardRefs.current) {
           if (card) card.style.transform = `skewX(${skewVal}deg)`;
         }
@@ -188,6 +120,14 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
       }
     };
 
+    scrollApiRef.current = {
+      scrollBy: (dx: number) => {
+        const max = Math.max(0, el.scrollWidth - el.clientWidth);
+        targetScroll = Math.max(0, Math.min(max, targetScroll + dx));
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      },
+    };
+
     const onWheel = (e: WheelEvent) => {
       const max = el.scrollWidth - el.clientWidth;
       if (max <= 0) return;
@@ -201,8 +141,31 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
       if (!rafId) rafId = requestAnimationFrame(tick);
     };
 
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      isDragging = true;
+      draggedRef.current = false;
+      startX = e.clientX;
+      startScroll = el.scrollLeft;
+      targetScroll = el.scrollLeft;
+      currentScroll = el.scrollLeft;
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!isDragging) return;
+      const dx = startX - e.clientX;
+      if (Math.abs(dx) > 5) draggedRef.current = true;
+      const max = Math.max(0, el.scrollWidth - el.clientWidth);
+      targetScroll = Math.max(0, Math.min(max, startScroll + dx * 1.2));
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    const onPointerUp = () => {
+      isDragging = false;
+    };
+
     const onScroll = () => {
-      if (!rafId) {
+      if (!rafId && !isDragging) {
         currentScroll = el.scrollLeft;
         targetScroll = el.scrollLeft;
         applyVisuals(el.scrollLeft, 0);
@@ -210,28 +173,29 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
     };
 
     el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
     el.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
       el.removeEventListener("scroll", onScroll);
     };
   }, []);
-
-  const scrollByCard = (dir: -1 | 1) => {
-    if (!trackRef.current) return;
-    trackRef.current.scrollBy({ left: dir * 412, behavior: "smooth" });
-  };
 
   return (
     <section id="work" className="relative w-full pb-12">
       <div className="mb-3 flex items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.16em] opacity-65">
+          <span className="font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.16em] opacity-85">
             01 — 06 · Playtests &amp; Sistemas
           </span>
-          <div className="hidden h-[2px] w-24 overflow-hidden bg-current/15 sm:block">
+          <div className="hidden h-[2px] w-24 overflow-hidden bg-current/20 sm:block">
             <div
               ref={progressBarRef}
               className="h-full"
@@ -246,22 +210,22 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="hidden font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider opacity-45 md:inline">
+          <span className="hidden font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider opacity-65 md:inline">
             role ou arraste
           </span>
           <button
             type="button"
-            onClick={() => scrollByCard(-1)}
+            onClick={() => scrollApiRef.current?.scrollBy(-412)}
             aria-label="Rolar projetos para a esquerda"
-            className="tactile-btn flex h-10 w-10 items-center justify-center border border-current/20 font-[family-name:var(--font-mono)] text-xs"
+            className="tactile-btn flex h-10 w-10 items-center justify-center border border-current/30 font-[family-name:var(--font-mono)] text-xs"
           >
             ←
           </button>
           <button
             type="button"
-            onClick={() => scrollByCard(1)}
+            onClick={() => scrollApiRef.current?.scrollBy(412)}
             aria-label="Rolar projetos para a direita"
-            className="tactile-btn flex h-10 w-10 items-center justify-center border border-current/20 font-[family-name:var(--font-mono)] text-xs"
+            className="tactile-btn flex h-10 w-10 items-center justify-center border border-current/30 font-[family-name:var(--font-mono)] text-xs"
           >
             →
           </button>
@@ -270,7 +234,7 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
 
       <div
         ref={trackRef}
-        className="flex gap-3 overflow-x-auto px-4 pb-4 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab gap-3 overflow-x-auto px-4 pb-4 active:cursor-grabbing sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {PROJECTS.map((project, idx) => (
           <motion.div
@@ -279,7 +243,11 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
               cardRefs.current[idx] = el;
             }}
             initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            animate={
+              ready
+                ? { opacity: 1, clipPath: "inset(0 0 0% 0)" }
+                : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+            }
             transition={{
               duration: 0.55,
               delay: 0.06 * idx,
@@ -287,9 +255,15 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
             }}
             className="group w-[300px] shrink-0 sm:w-[396px]"
           >
-            <Link href={`/work/${project.slug}`} className="block">
+            <Link
+              href={`/work/${project.slug}`}
+              onClick={(e) => {
+                if (draggedRef.current) e.preventDefault();
+              }}
+              className="block"
+            >
               {/* Rótulo 11px acima do card com roll duplo no hover */}
-              <div className="mb-2 flex items-center justify-between overflow-hidden font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.08em]">
+              <div className="mb-2 flex items-center justify-between overflow-hidden font-[family-name:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.08em]">
                 <span className="relative block h-4 overflow-hidden">
                   <span className="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
                     {project.index} · {project.shortTitle}
@@ -301,14 +275,14 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
                     ABRIR PLAYTEST ↗
                   </span>
                 </span>
-                <span className="opacity-50">{project.year}</span>
+                <span className="opacity-70">{project.year}</span>
               </div>
 
               {/* Card de cantos retos (0px) */}
               <div
                 className="h-[380px] w-full overflow-hidden border sm:h-[460px]"
                 style={{
-                  borderColor: isDark ? "rgba(234,230,223,0.12)" : "rgba(20,19,17,0.12)",
+                  borderColor: isDark ? "rgba(234,230,223,0.18)" : "rgba(20,19,17,0.18)",
                 }}
               >
                 <ProjectVisual project={project} />
