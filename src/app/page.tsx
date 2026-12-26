@@ -1,68 +1,95 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import Link from "next/link";
+
+export default function ComparePage() {
+  const [mobileTab, setMobileTab] = useState<"washi" | "sumi">("washi");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex h-screen w-full flex-col bg-[#0B0C0E] text-[#EAE6DF] font-[family-name:var(--font-geist)]">
+      {/* Barra superior de comparação */}
+      <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-2.5 sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-6 w-6 items-center justify-center bg-[#C83E2B] text-xs font-medium text-[#F6F3EC]">
+            鯉
+          </span>
+          <span className="text-sm font-medium tracking-tight">
+            Comparador 1ª Dobra
+          </span>
+          <span className="hidden font-[family-name:var(--font-mono)] text-xs text-[#8B867E] sm:inline">
+            · Direção A vs Direção B
+          </span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Abas mobile */}
+        <div className="flex items-center gap-1.5 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileTab("washi")}
+            className={`tactile-btn rounded px-3 py-1 text-xs font-medium ${
+              mobileTab === "washi"
+                ? "bg-[#F6F3EC] text-[#141311]"
+                : "bg-white/5 text-[#8B867E]"
+            }`}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            A · Washi
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab("sumi")}
+            className={`tactile-btn rounded px-3 py-1 text-xs font-medium ${
+              mobileTab === "sumi"
+                ? "bg-[#D94534] text-[#EAE6DF]"
+                : "bg-white/5 text-[#8B867E]"
+            }`}
           >
-            Documentation
-          </a>
+            B · Sumi
+          </button>
         </div>
+
+        {/* Links tela cheia desktop */}
+        <div className="hidden items-center gap-3 lg:flex">
+          <Link
+            href="/washi"
+            className="tactile-btn rounded border border-white/15 px-3 py-1 font-[family-name:var(--font-mono)] text-xs text-[#EAE6DF] hover:border-white/35"
+          >
+            Abrir A (/washi) ↗
+          </Link>
+          <Link
+            href="/sumi"
+            className="tactile-btn rounded border border-white/15 px-3 py-1 font-[family-name:var(--font-mono)] text-xs text-[#EAE6DF] hover:border-white/35"
+          >
+            Abrir B (/sumi) ↗
+          </Link>
+        </div>
+      </header>
+
+      {/* Split view desktop / Single view mobile */}
+      <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-2">
+        <section
+          className={`relative min-h-0 flex-col border-white/10 lg:flex lg:border-r ${
+            mobileTab === "washi" ? "flex" : "hidden"
+          }`}
+        >
+          <iframe
+            src="/washi"
+            title="Direção A — Washi & Hanko"
+            className="h-full w-full border-0 bg-[#F6F3EC]"
+          />
+        </section>
+
+        <section
+          className={`relative min-h-0 flex-col lg:flex ${
+            mobileTab === "sumi" ? "flex" : "hidden"
+          }`}
+        >
+          <iframe
+            src="/sumi"
+            title="Direção B — Sumi & Lacquer"
+            className="h-full w-full border-0 bg-[#0B0C0E]"
+          />
+        </section>
       </main>
     </div>
   );
