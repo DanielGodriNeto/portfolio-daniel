@@ -637,6 +637,7 @@ export function KoiCanvas({ variant, className = "", fishCount = 9 }: KoiCanvasP
         [so, true],
         [bo, false],
       ] as const) {
+        if (!ctx_) continue;
         o = ctx_;
         o.setTransform(1, 0, 0, 1, 0, 0);
         o.globalCompositeOperation = "source-over";
