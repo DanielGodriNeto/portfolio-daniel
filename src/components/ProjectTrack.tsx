@@ -91,6 +91,8 @@ export function ProjectTrack({
     let isDragging = false;
     let startX = 0;
     let startScroll = 0;
+    let lastX = 0;
+    let velocityX = 0;
 
     const applyVisuals = (scrollLeft: number, diff: number) => {
       const max = Math.max(1, el.scrollWidth - el.clientWidth);
@@ -146,6 +148,8 @@ export function ProjectTrack({
       isDragging = true;
       draggedRef.current = false;
       startX = e.clientX;
+      lastX = e.clientX;
+      velocityX = 0;
       startScroll = el.scrollLeft;
       targetScroll = el.scrollLeft;
       currentScroll = el.scrollLeft;
@@ -154,6 +158,8 @@ export function ProjectTrack({
     const onPointerMove = (e: PointerEvent) => {
       if (!isDragging) return;
       const dx = startX - e.clientX;
+      velocityX = lastX - e.clientX;
+      lastX = e.clientX;
       if (Math.abs(dx) > 5) draggedRef.current = true;
       const max = Math.max(0, el.scrollWidth - el.clientWidth);
       targetScroll = Math.max(0, Math.min(max, startScroll + dx * 1.2));
@@ -161,7 +167,11 @@ export function ProjectTrack({
     };
 
     const onPointerUp = () => {
+      if (!isDragging) return;
       isDragging = false;
+      const max = Math.max(0, el.scrollWidth - el.clientWidth);
+      targetScroll = Math.max(0, Math.min(max, targetScroll + velocityX * 8));
+      if (!rafId) rafId = requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
@@ -215,7 +225,10 @@ export function ProjectTrack({
           </span>
           <button
             type="button"
-            onClick={() => scrollApiRef.current?.scrollBy(-412)}
+            onClick={() => {
+              const step = (cardRefs.current[0]?.offsetWidth ?? 396) + 12;
+              scrollApiRef.current?.scrollBy(-step);
+            }}
             aria-label="Rolar projetos para a esquerda"
             className="tactile-btn flex h-10 w-10 items-center justify-center border border-current/30 font-[family-name:var(--font-mono)] text-xs"
           >
@@ -223,7 +236,10 @@ export function ProjectTrack({
           </button>
           <button
             type="button"
-            onClick={() => scrollApiRef.current?.scrollBy(412)}
+            onClick={() => {
+              const step = (cardRefs.current[0]?.offsetWidth ?? 396) + 12;
+              scrollApiRef.current?.scrollBy(step);
+            }}
             aria-label="Rolar projetos para a direita"
             className="tactile-btn flex h-10 w-10 items-center justify-center border border-current/30 font-[family-name:var(--font-mono)] text-xs"
           >
