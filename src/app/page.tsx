@@ -22,40 +22,27 @@ export default function HomePage() {
       <IntroFlipbook />
       <FloatingDock isDark={isDark} onToggleTheme={() => setIsDark((v) => !v)} />
 
-      {/* Halos ambientais sutis */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 overflow-hidden"
-      >
-        <div
-          className="absolute -top-[35%] left-1/2 h-[900px] w-[900px] -translate-x-1/2 rounded-full opacity-60"
-          style={{
-            background: isDark
-              ? "radial-gradient(closest-side, rgba(217,69,52,0.08), transparent 70%)"
-              : "radial-gradient(closest-side, rgba(255,255,255,0.75), transparent 70%)",
-          }}
-        />
-      </div>
-
-      {/* 1ª Dobra espaçosa + Faixa horizontal com wheel */}
+      {/* 1ª Dobra editorial assimétrica (grid 12 colunas) + Faixa horizontal */}
       <main className="relative z-10 flex flex-col pt-28 sm:pt-36">
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-center justify-center px-6 pb-16 text-center sm:pb-24">
-          <motion.p
-            initial={{ opacity: 0, filter: "blur(9px)", transform: "translateY(10px)" }}
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-6 px-4 pb-14 sm:px-6 sm:pb-20 lg:grid-cols-12 lg:items-end">
+          <motion.h1
+            initial={{ opacity: 0, filter: "blur(9px)", transform: "translateY(12px)" }}
             animate={{ opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" }}
-            transition={{ duration: 0.92, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="font-[family-name:var(--font-instrument)] text-3xl leading-[1.12] tracking-tight sm:text-5xl"
+            transition={{ duration: 0.92, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="font-[family-name:var(--font-instrument)] text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.98] tracking-[-0.035em] lg:col-span-9"
           >
             Sistemas em Rust, simulações físicas e interfaces construídas no detalhe.
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, transform: "translateY(6px)" }}
-            animate={{ opacity: 0.65, transform: "translateY(0px)" }}
-            transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.14em]"
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, transform: "translateY(8px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            transition={{ duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col gap-1 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.14em] lg:col-span-3 lg:items-end lg:text-right"
           >
-            Daniel Godri Neto · Curitiba · Role sobre os cards ou clique para testar
-          </motion.p>
+            <span className="font-medium">Daniel Godri Neto</span>
+            <span className="opacity-65">Engenheiro de Sistemas · CWB</span>
+          </motion.div>
         </div>
 
         <ProjectTrack isDark={isDark} />

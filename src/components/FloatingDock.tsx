@@ -21,10 +21,10 @@ export function FloatingDock({ isDark, onToggleTheme }: FloatingDockProps) {
         <span className="hidden sm:inline">Daniel Godri</span>
       </Link>
 
-      {/* Dock central liquid-glass */}
+      {/* Dock central liquid-glass com rim duplo */}
       <nav
         aria-label="Navegação principal"
-        className="flex items-center gap-1 rounded-full border border-white/20 bg-black/45 px-2 py-1.5 text-xs font-medium text-[#F6F3EC] shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+        className="liquid-glass flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-[#F6F3EC]"
       >
         <Link
           href="/#work"

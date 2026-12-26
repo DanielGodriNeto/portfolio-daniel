@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { PROJECTS, type ProjectItem } from "@/data/projects";
@@ -128,11 +128,19 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
         )}
       </div>
 
-      <div className="space-y-1 border-t pt-3.5" style={{ borderColor: project.theme.hairline }}>
+      <div className="space-y-2 border-t pt-3.5" style={{ borderColor: project.theme.hairline }}>
         <p className="text-sm font-medium leading-snug">{project.tagline}</p>
-        <p className="font-[family-name:var(--font-mono)] text-[11px] opacity-65">
-          {project.builtWith}
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-[family-name:var(--font-mono)] text-[11px] opacity-65">
+            {project.builtWith}
+          </p>
+          <span
+            className="shrink-0 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider"
+            style={{ color: project.theme.accent }}
+          >
+            Testar ↗
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -140,8 +148,8 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
 
 export function ProjectTrack({ isDark }: { isDark: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
-  const [skew, setSkew] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -152,19 +160,29 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
     let currentScroll = el.scrollLeft;
     let rafId = 0;
 
+    const applyVisuals = (scrollLeft: number, diff: number) => {
+      const max = Math.max(1, el.scrollWidth - el.clientWidth);
+      const ratio = Math.min(1, Math.max(0, scrollLeft / max));
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${0.15 + ratio * 0.85})`;
+      }
+      if (!reduced) {
+        const skewVal = Math.abs(diff) > 0.3 ? Math.max(-2.8, Math.min(2.8, diff * -0.025)) : 0;
+        for (const card of cardRefs.current) {
+          if (card) card.style.transform = `skewX(${skewVal}deg)`;
+        }
+      }
+    };
+
     const tick = () => {
       const diff = targetScroll - currentScroll;
       if (Math.abs(diff) > 0.3) {
         currentScroll += diff * 0.14;
         el.scrollLeft = currentScroll;
-        const max = Math.max(1, el.scrollWidth - el.clientWidth);
-        setProgress(Math.min(1, Math.max(0, currentScroll / max)));
-        if (!reduced) {
-          setSkew(Math.max(-2.8, Math.min(2.8, diff * -0.025)));
-        }
+        applyVisuals(currentScroll, diff);
         rafId = requestAnimationFrame(tick);
       } else {
-        setSkew(0);
+        applyVisuals(el.scrollLeft, 0);
         rafId = 0;
       }
     };
@@ -175,7 +193,7 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
       const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       const atStart = el.scrollLeft <= 1 && delta < 0;
       const atEnd = el.scrollLeft >= max - 1 && delta > 0;
-      if (atStart || atEnd) return; // libera o scroll vertical da página
+      if (atStart || atEnd) return;
 
       e.preventDefault();
       targetScroll = Math.max(0, Math.min(max, targetScroll + delta * 1.15));
@@ -186,8 +204,7 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
       if (!rafId) {
         currentScroll = el.scrollLeft;
         targetScroll = el.scrollLeft;
-        const max = Math.max(1, el.scrollWidth - el.clientWidth);
-        setProgress(Math.min(1, Math.max(0, el.scrollLeft / max)));
+        applyVisuals(el.scrollLeft, 0);
       }
     };
 
@@ -215,11 +232,12 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
           </span>
           <div className="hidden h-[2px] w-24 overflow-hidden bg-current/15 sm:block">
             <div
-              className="h-full transition-transform duration-150"
+              ref={progressBarRef}
+              className="h-full"
               style={{
                 width: "100%",
                 transformOrigin: "left",
-                transform: `scaleX(${0.15 + progress * 0.85})`,
+                transform: "scaleX(0.15)",
                 backgroundColor: isDark ? "#D94534" : "#C83E2B",
               }}
             />
@@ -256,15 +274,17 @@ export function ProjectTrack({ isDark }: { isDark: boolean }) {
         {PROJECTS.map((project, idx) => (
           <motion.div
             key={project.slug}
+            ref={(el) => {
+              cardRefs.current[idx] = el;
+            }}
             initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             transition={{
               duration: 0.55,
               delay: 0.06 * idx,
-              ease: [0.46, 0, 0.09, 1],
+              ease: [0.16, 1, 0.3, 1],
             }}
-            style={{ transform: `skewX(${skew}deg)` }}
-            className="group w-[300px] shrink-0 transition-transform duration-150 ease-out sm:w-[396px]"
+            className="group w-[300px] shrink-0 sm:w-[396px]"
           >
             <Link href={`/work/${project.slug}`} className="block">
               {/* Rótulo 11px acima do card com roll duplo no hover */}
