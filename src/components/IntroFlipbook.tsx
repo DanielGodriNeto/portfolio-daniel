@@ -17,8 +17,8 @@ export function IntroFlipbook() {
       return;
     }
 
-    setVisible(true);
     let current = 0;
+    const startTimer = window.setTimeout(() => setVisible(true), 0);
     const interval = window.setInterval(() => {
       current += 1;
       if (current < PROJECTS.length) {
@@ -50,6 +50,7 @@ export function IntroFlipbook() {
     window.addEventListener("keydown", onKey);
 
     return () => {
+      window.clearTimeout(startTimer);
       window.clearInterval(interval);
       window.removeEventListener("keydown", onKey);
     };

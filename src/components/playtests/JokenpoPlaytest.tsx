@@ -12,6 +12,10 @@ const BEATS: Record<Move, Move[]> = {
   Spock: ["Tesoura", "Pedra"],
 };
 
+function pickRandomMove(list: Move[]): Move {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
 export function JokenpoPlaytest() {
   const [mode, setMode] = useState<3 | 5>(5);
   const [score, setScore] = useState({ you: 0, cpu: 0, draw: 0 });
@@ -23,7 +27,7 @@ export function JokenpoPlaytest() {
       : ["Pedra", "Papel", "Tesoura", "Lagarto", "Spock"];
 
   const play = (you: Move) => {
-    const cpu = moves[Math.floor(Math.random() * moves.length)];
+    const cpu = pickRandomMove(moves);
     let result = "Empate";
     if (you !== cpu) {
       if (BEATS[you].includes(cpu)) {
