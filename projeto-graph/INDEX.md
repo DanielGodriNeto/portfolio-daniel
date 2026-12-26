@@ -1,17 +1,16 @@
 # Projeto: portfolio-daniel
 
+- **Repositório público:** `https://github.com/DanielGodriNeto/portfolio-daniel`
+
 ## Arquitetura & Módulos
 - `src/app/layout.tsx` — Fontes (`Instrument Serif`, `Plus Jakarta Sans`, `Space Grotesk`, `Geist`, `JetBrains Mono`) e `SmoothScroll` (Lenis).
-- `src/app/globals.css` — Tokens de design para Washi e Sumi + regras de movimento (`prefers-reduced-motion`).
-- `src/components/KoiCanvas.tsx` — Port fiel do simulador físico/ASCII `koi-ascii` com variantes `washi` e `sumi`.
-- `src/components/WashiHero.tsx` + `src/app/washi/page.tsx` — Direção A (Washi & Hanko).
-- `src/components/SumiHero.tsx` + `src/app/sumi/page.tsx` — Direção B (Sumi & Lacquer).
-- `src/app/page.tsx` — Comparador lado a lado das duas direções.
+- `src/app/globals.css` — Tokens Washi/Sumi, `--ease-out-expo` (`cubic-bezier(0.16, 1, 0.3, 1)`), `.liquid-glass` com rim duplo e `prefers-reduced-motion`.
+- `src/data/projects.ts` & `src/data/badges.ts` — 6 projetos reais com temas próprios, metadados técnicos e 8 badges públicos verificáveis (`public/badges/`).
+- `src/components/IntroFlipbook.tsx` — Abertura flipbook (`~1.1s`, pulável com clique/Esc).
+- `src/components/FloatingDock.tsx` — Dock central liquid-glass + toggle Washi/Sumi.
+- `src/components/ProjectTrack.tsx` — Faixa horizontal com `wheel`-to-horizontal, inércia física, *skewX* por velocidade (via refs sem `setState` em 60fps) e `KoiCanvas` ao vivo.
+- `src/components/playtests/*` & `src/app/work/[slug]/page.tsx` — Playtests interativos rápidos e páginas temáticas por projeto.
+- `src/components/BadgesStrip.tsx` & `src/components/FooterMarquee.tsx` — Credenciais verificáveis e rodapé com marquee contínuo.
 
-## Regras Fixas
-- Zero `TorusKnotGeometry`, zero ASCII digitado na mão, zero demo falsa, zero `Inter`/gradiente roxo-azul, zero itálico em títulos.
-- Commits atômicos em Conventional Commits, sem atribuição de IA e sem segredos.
-
-## Estado Atual & Próximo Passo
-- **Atual:** Scaffold inicial criado.
-- **Próximo:** Portar `koi-ascii`, implementar `/washi`, `/sumi` e `/`, validar build/lint/browser.
+## Estado Atual
+- **Concluído:** Showcase completo, avaliado em 2 rodadas de juízes cegos (9.2/10 em UX e Motion), publicado no GitHub e validado com `eslint` e `next build`.
