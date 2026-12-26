@@ -1,95 +1,63 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { motion } from "motion/react";
+import { IntroFlipbook } from "@/components/IntroFlipbook";
+import { FloatingDock } from "@/components/FloatingDock";
+import { ProjectTrack } from "@/components/ProjectTrack";
 
-export default function ComparePage() {
-  const [mobileTab, setMobileTab] = useState<"washi" | "sumi">("washi");
+export default function HomePage() {
+  const [isDark, setIsDark] = useState(false);
 
   return (
-    <div className="flex h-screen w-full flex-col bg-[#0B0C0E] text-[#EAE6DF] font-[family-name:var(--font-geist)]">
-      {/* Barra superior de comparação */}
-      <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-2.5 sm:px-6">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex h-6 w-6 items-center justify-center bg-[#C83E2B] text-xs font-medium text-[#F6F3EC]">
-            鯉
-          </span>
-          <span className="text-sm font-medium tracking-tight">
-            Comparador 1ª Dobra
-          </span>
-          <span className="hidden font-[family-name:var(--font-mono)] text-xs text-[#8B867E] sm:inline">
-            · Direção A vs Direção B
-          </span>
+    <div
+      className="relative min-h-screen w-full overflow-x-clip transition-colors duration-300"
+      style={{
+        backgroundColor: isDark ? "var(--sumi-paper)" : "var(--washi-paper)",
+        color: isDark ? "var(--sumi-ink)" : "var(--washi-ink)",
+      }}
+    >
+      <IntroFlipbook />
+      <FloatingDock isDark={isDark} onToggleTheme={() => setIsDark((v) => !v)} />
+
+      {/* Halos ambientais sutis */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+      >
+        <div
+          className="absolute -top-[35%] left-1/2 h-[900px] w-[900px] -translate-x-1/2 rounded-full opacity-60"
+          style={{
+            background: isDark
+              ? "radial-gradient(closest-side, rgba(217,69,52,0.08), transparent 70%)"
+              : "radial-gradient(closest-side, rgba(255,255,255,0.75), transparent 70%)",
+          }}
+        />
+      </div>
+
+      {/* Respiro generoso + Manifesto curto (estilo Michel Thomaz) */}
+      <main className="relative z-10 flex min-h-screen flex-col justify-between pt-28 sm:pt-36">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-6 pb-14 text-center sm:pb-20">
+          <motion.p
+            initial={{ opacity: 0, filter: "blur(9px)", transform: "translateY(10px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" }}
+            transition={{ duration: 0.92, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="font-[family-name:var(--font-instrument)] text-3xl leading-[1.12] tracking-tight sm:text-5xl"
+          >
+            Sistemas em Rust, simulações físicas e interfaces construídas no detalhe.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, transform: "translateY(6px)" }}
+            animate={{ opacity: 0.65, transform: "translateY(0px)" }}
+            transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.14em]"
+          >
+            Daniel Godri Neto · Curitiba · Clique em qualquer card para testar ao vivo
+          </motion.p>
         </div>
 
-        {/* Abas mobile */}
-        <div className="flex items-center gap-1.5 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileTab("washi")}
-            className={`tactile-btn rounded px-3 py-1 text-xs font-medium ${
-              mobileTab === "washi"
-                ? "bg-[#F6F3EC] text-[#141311]"
-                : "bg-white/5 text-[#8B867E]"
-            }`}
-          >
-            A · Washi
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileTab("sumi")}
-            className={`tactile-btn rounded px-3 py-1 text-xs font-medium ${
-              mobileTab === "sumi"
-                ? "bg-[#D94534] text-[#EAE6DF]"
-                : "bg-white/5 text-[#8B867E]"
-            }`}
-          >
-            B · Sumi
-          </button>
-        </div>
-
-        {/* Links tela cheia desktop */}
-        <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href="/washi"
-            className="tactile-btn rounded border border-white/15 px-3 py-1 font-[family-name:var(--font-mono)] text-xs text-[#EAE6DF] hover:border-white/35"
-          >
-            Abrir A (/washi) ↗
-          </Link>
-          <Link
-            href="/sumi"
-            className="tactile-btn rounded border border-white/15 px-3 py-1 font-[family-name:var(--font-mono)] text-xs text-[#EAE6DF] hover:border-white/35"
-          >
-            Abrir B (/sumi) ↗
-          </Link>
-        </div>
-      </header>
-
-      {/* Split view desktop / Single view mobile */}
-      <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-2">
-        <section
-          className={`relative min-h-0 flex-col border-white/10 lg:flex lg:border-r ${
-            mobileTab === "washi" ? "flex" : "hidden"
-          }`}
-        >
-          <iframe
-            src="/washi"
-            title="Direção A — Washi & Hanko"
-            className="h-full w-full border-0 bg-[#F6F3EC]"
-          />
-        </section>
-
-        <section
-          className={`relative min-h-0 flex-col lg:flex ${
-            mobileTab === "sumi" ? "flex" : "hidden"
-          }`}
-        >
-          <iframe
-            src="/sumi"
-            title="Direção B — Sumi & Lacquer"
-            className="h-full w-full border-0 bg-[#0B0C0E]"
-          />
-        </section>
+        {/* Faixa horizontal de projetos */}
+        <ProjectTrack isDark={isDark} />
       </main>
     </div>
   );
