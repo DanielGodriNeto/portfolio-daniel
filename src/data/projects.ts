@@ -16,6 +16,9 @@ export interface ProjectItem {
   tagline: string;
   metric: string;
   stack: string;
+  builtWith: string;
+  year: string;
+  honestLimit: string;
   githubUrl: string;
   nextSlug: string;
   theme: ProjectTheme;
@@ -30,6 +33,9 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "Simulador físico e renderização ASCII em tempo real no canvas.",
     metric: "665 linhas · Física 2D + Bayer",
     stack: "Canvas 2D · TypeScript",
+    builtWith: "Feito em Canvas 2D puro (portado para React)",
+    year: "2026",
+    honestLimit: "Simulação client-side; FPS varia conforme resolução do terminal ASCII.",
     githubUrl: "https://github.com/DanielGodriNeto/koi-ascii",
     nextSlug: "godri-browser",
     theme: {
@@ -50,6 +56,9 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "Navegador dual-engine (Chromium + Servo) com UI nativa em Rust.",
     metric: "1.600+ testes automatizados",
     stack: "Rust · Chromium · Servo",
+    builtWith: "Feito em Rust + motores Chromium & Servo",
+    year: "2026",
+    honestLimit: "Pré-release v0.3.0-beta.1; aqui você testa o fluxo de UI no browser.",
     githubUrl: "https://github.com/DanielGodriNeto/godri",
     nextSlug: "jokenpo",
     theme: {
@@ -70,7 +79,10 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "Motor de jogo com 5 modos jogáveis e regras validadas em Node.",
     metric: "5 modos · Lógica testada",
     stack: "TypeScript · Node · React",
-    githubUrl: "https://github.com/DanielGodriNeto",
+    builtWith: "Feito em JS/TS com suíte de regras em Node",
+    year: "2025",
+    honestLimit: "Projeto acadêmico (PjBL-RA1 · 1º lugar PUCPR).",
+    githubUrl: "https://github.com/DanielGodriNeto/PjBL-RA1-Jokenpo",
     nextSlug: "pulsehook",
     theme: {
       bg: "#F4F1EA",
@@ -90,7 +102,10 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "API assíncrona de webhooks com PostgreSQL 16 e Nginx TLS 1.3.",
     metric: "113.4× speedup em 50k rows",
     stack: "FastAPI · PostgreSQL 16",
-    githubUrl: "https://github.com/DanielGodriNeto",
+    builtWith: "Feito em Python (FastAPI) + PostgreSQL 16",
+    year: "2026",
+    honestLimit: "Benchmark sintético local de 50k linhas via EXPLAIN ANALYZE.",
+    githubUrl: "https://github.com/DanielGodriNeto/pulsehook-api",
     nextSlug: "diamond-agent",
     theme: {
       bg: "#F2F4F3",
@@ -110,7 +125,10 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "Bot autônomo de Minecraft com 14 skills em spawns inéditos.",
     metric: "71/100 runs · IC 95% 62–80%",
     stack: "Node · Mineflayer · 14 Skills",
-    githubUrl: "https://github.com/DanielGodriNeto",
+    builtWith: "Feito em Node.js + Mineflayer (14 skills)",
+    year: "2026",
+    honestLimit: "Dificuldade Easy em um único mundo base (IC 95% 62–80%).",
+    githubUrl: "https://github.com/DanielGodriNeto/minecraft-agent",
     nextSlug: "sql-judge",
     theme: {
       bg: "#0B1014",
@@ -130,7 +148,10 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "Juiz SQL no browser com benchmark em 60k linhas SQLite.",
     metric: "17/17 pytest · 76.8× W1",
     stack: "sql.js WASM · Python · SQLite",
-    githubUrl: "https://github.com/DanielGodriNeto",
+    builtWith: "Feito em Python + SQLite :memory: & sql.js WASM",
+    year: "2026",
+    honestLimit: "Benchmark sintético em memória (60k linhas).",
+    githubUrl: "https://github.com/DanielGodriNeto/HackerRank-SQL-Basic",
     nextSlug: "koi-ascii",
     theme: {
       bg: "#111214",
